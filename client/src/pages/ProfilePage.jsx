@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { apiFetch } from '../utils/api';
+import { apiFetch, getAssetUrl } from '../utils/api';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 import { FaFileUpload, FaCheckCircle, FaSpinner } from 'react-icons/fa';
@@ -38,7 +38,7 @@ export default function ProfilePage() {
       });
       if (u.profilePhoto) {
         setProfilePhotoPath(u.profilePhoto);
-        setPreview(`http://localhost:5000/${u.profilePhoto}`);
+        setPreview(getAssetUrl(u.profilePhoto));
       }
       if (u.selectedPath) {
         const pathId = u.selectedPath._id || u.selectedPath;
@@ -77,7 +77,7 @@ export default function ProfilePage() {
         const res = await apiFetch('/users/upload-photo', { method: 'POST', body: fd });
         if (res.profilePhoto) {
           setProfilePhotoPath(res.profilePhoto);
-          setPreview(`http://localhost:5000/${res.profilePhoto}`);
+          setPreview(getAssetUrl(res.profilePhoto));
         }
       }
       setMsg('Profile updated successfully.');
